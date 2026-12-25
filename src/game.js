@@ -120,7 +120,7 @@ const screens = {
     text(g, 'mistakes', 306, 44, '#95447c', 1); box(g, 230, 55, 1, 74, P.fold); box(g, 230, 129, 76, 1, P.fold);
     T.losses.forEach((l, i) => { const y = 128 - Math.min(72, l * 100); box(g, 231 + (i / T.o.steps) * 74, y, 1, 2, P.ember); });
     ui.announce('Moss is studying the lesson book.');
-    if (T.done >= T.o.steps) { brain = T.brain; ui.button(g, 'done', 226, 156, 86, 18, 'He is ready', S.next, { kind: 'go' }); text(g, 'These numbers are live. Nothing is scripted.', 8, 160, P.mist); } else { ui.button(g, 'skip', 226, 156, 86, 18, 'Study faster', () => { S.quick = true; }); text(g, `${pages.length} pages, ${pages.length * TRAINING.copies} pictures, over and over`, 8, 160, P.mist); }
+    if (T.done >= T.o.steps) { brain = T.brain; ui.button(g, 'done', 226, 156, 86, 18, 'He is ready', S.next, { kind: 'go' }); text(g, 'Live numbers. Nothing is scripted.', 8, 160, P.mist); } else { ui.button(g, 'skip', 226, 156, 86, 18, 'Study faster', () => { S.quick = true; }); text(g, `${pages.length} pages, ${pages.length * TRAINING.copies} pictures, over and over`, 8, 160, P.mist); }
   },
 
   bell(g) {
@@ -156,7 +156,7 @@ const screens = {
 
   morning(g) {
     A.scene(g, 'dawn'); g.globalAlpha = 0.45; box(g, 0, 0, W, HT, P.ink); g.globalAlpha = 1; header(g, 'Look inside Moss');
-    S.list ??= (() => { const wrong = L.night.filter((c) => (brain.predict(c.x) > 0.5) !== c.v.mimic); return wrong.length ? wrong : L.night.slice(0, 4); })();
+    S.list ??= (() => { const wrong = L.night.filter((c) => (brain.predict(c.x) > 0.5) !== c.v.mimic).sort((a, b) => (level === 1 ? a.v.mimic - b.v.mimic : 0)); return wrong.length ? wrong : L.night.slice(0, 4); })();
     const c = S.list[S.k], said = brain.predict(c.x) > 0.5, wrong = said !== c.v.mimic; (S.heat ??= new Map()); if (!S.heat.has(c)) S.heat.set(c, xray(brain, c.x));
     panel(g, 6, 26, 118, 126, 'dark'); const s = 4, hx = 17, hy = 28; g.drawImage(A.visitorCanvas(c), hx - 4, hy - 4, 26 * s, 26 * s); if (!S.plain) A.heatmap(g, c, S.heat.get(c), hx, hy, s);
     text(g, S.plain ? 'What you see' : 'What Moss looked at', 65, 129, P.glow, 0.5);
