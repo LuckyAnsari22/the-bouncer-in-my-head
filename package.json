@@ -4,9 +4,11 @@
   "description": "Forty thoughts a second, one very confused bouncer. A pixel-art game where you teach a real neural network, and find out what it really learned.",
   "type": "module",
   "license": "MIT",
+  "engines": { "node": ">=20" },
   "scripts": {
     "start": "node tools/serve.js",
-    "test": "node --test test/*.test.js",
-    "balance": "node tools/balance.js"
+    "test": "node --test",
+    "balance": "node tools/balance.js",
+    "logo": "node tools/logo.js"
   }
 }
