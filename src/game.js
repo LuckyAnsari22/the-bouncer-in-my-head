@@ -31,7 +31,7 @@ function speaker(g, who, line, n) {
 }
 const blinkNow = () => t % 3.7 < 0.13;
 const bob = () => (calm.matches ? 0 : Math.sin(t * 1.8) > 0.3 ? 1 : 0);
-function header(g, s, sub) { panel(g, 4, 4, 288, 18, 'wood'); text(g, s, 10, 9, P.cream); if (sub) text(g, sub, 286, 9, P.glow, 1); }
+function header(g, s, sub) { panel(g, 4, 4, 266, 18, 'wood'); text(g, s, 10, 9, P.cream); if (sub) text(g, sub, 264, 9, P.glow, 1); }
 
 /** What Moss believes, drawn as bars: left means friend, right means mimic. */
 function beliefs(g, x, y, w, b, top = 10) {
@@ -54,7 +54,7 @@ const screens = {
     ui.button(g, 'play', 12, 80, 104, 18, cont ? `Night ${Math.min(5, save.open + 1)}` : 'Open the doors', () => { startMusic(); quick = false; startLevel(Math.min(4, save.open)); }, { kind: 'go', say: cont ? `Continue at night ${Math.min(5, save.open + 1)}` : 'Start: open the doors' });
     if (cont) LEVELS.forEach((l, i) => { if (i <= save.open) ui.button(g, `n${i}`, 12 + i * 21, 102, 18, 13, i + 1, () => { startMusic(); quick = false; startLevel(i); }, { kind: i < save.open ? 'amber' : 'wood', say: `Play night ${i + 1}, ${l.title}` }); });
     ui.button(g, 'quick', 12, cont ? 119 : 102, 104, 13, '2-minute version', () => { startMusic(); quick = true; startLevel(1); }, { kind: 'amber', say: 'Two-minute version: play only the best night' });
-    ui.button(g, 'class', 12, cont ? 136 : 119, 104, 13, save.before === null ? 'Classroom mode' : 'Restart class check', () => { startMusic(); quick = false; save = { best: [0, 0, 0, 0, 0], open: 0, before: null, after: null }; go('quiz', { q: 0, right: 0, when: 'before' }); }, { say: 'Classroom mode: three questions before and after the game' });
+    ui.button(g, 'class', 12, cont ? 136 : 119, 104, 13, S.sure ? 'Sure? Tap again' : save.before === null ? 'Classroom mode' : 'Restart class check', () => { if ((cont || save.before !== null) && !S.sure) { S.sure = true; return; } startMusic(); quick = false; save = { best: [0, 0, 0, 0, 0], open: 0, before: null, after: null }; go('quiz', { q: 0, right: 0, when: 'before' }); }, { say: save.before === null && !cont ? 'Classroom mode: three questions before and after the game' : S.sure ? 'Tap again to erase stars and restart the class check' : 'Classroom mode: starts over and erases your stars' });
     text(g, 'A real neural network learns from you. No scripts.', 161, 169, P.ink, 0.5); text(g, 'A real neural network learns from you. No scripts.', 160, 168, P.cream, 0.5);
   },
 
@@ -221,6 +221,12 @@ export function frame(g, dt) {
   t += dt; S.dt = dt; A.club.t = t; A.club.still = calm.matches; A.club.layers = songLayers(); setLayers(A.club.layers); S.t = (S.t ?? 0) + dt; g.imageSmoothingEnabled = false; ui.begin(); screens[S.scene](g);
   const so = ui.button(g, 'sound', 296, 4, 20, 18, '', () => { toggle(); }, { kind: 'wood', say: isOn() ? 'Turn sound off' : 'Turn sound on' }), sy = so.hover ? 8 : 9;
   box(g, 301, sy + 2, 2, 3, P.cream); box(g, 303, sy + 1, 1, 5, P.cream); box(g, 304, sy, 1, 7, P.cream); if (isOn()) { box(g, 307, sy + 2, 1, 3, P.glow); box(g, 309, sy, 1, 7, P.glow); } else for (let i = 0; i < 4; i++) { box(g, 307 + i, sy + 2 + i, 1, 1, P.mimic); box(g, 310 - i, sy + 2 + i, 1, 1, P.mimic); }
+  if (S.scene !== 'title' && S.scene !== 'end') {   // the way out: a little house, beside the sound button (or under it, where there is no header)
+    const [hx, hy] = S.scene === 'real' ? [296, 26] : [273, 4], e = ui.button(g, 'home-menu', hx, hy, 20, 18, '', goHome, { kind: 'wood', say: 'Back to the title screen' }), y = hy + (e.hover ? 3 : 4);
+    for (let i = 0; i < 5; i++) box(g, hx + 9 - i, y + i, 2 + i * 2, 1, P.cream); box(g, hx + 6, y + 5, 8, 4, P.cream); box(g, hx + 9, y + 6, 2, 3, P.wood);
+  }
   ui.end();
 }
+function goHome() { quick = false; go('title'); }
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.scene !== 'title') goHome(); });
 export const debug = { get S() { return S; }, get L() { return L; }, get brain() { return brain; }, get save() { return save; }, startLevel };
