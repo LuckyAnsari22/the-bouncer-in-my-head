@@ -10,7 +10,7 @@ export const begin = () => { frame++; };
 export function announce(s) { if (s && s !== last) { last = s; note.textContent = s; } }
 function node(id, x, y, w, h, label, tag, disabled) {
   let e = live.get(id);
-  if (!e) { const el = document.createElement(tag); e = { el, hover: false }; el.addEventListener('pointerenter', () => { e.hover = true; }); el.addEventListener('pointerleave', () => { e.hover = false; }); if (tag === 'button') { el.type = 'button'; el.addEventListener('click', () => e.act?.()); } else { el.target = '_blank'; el.rel = 'noopener'; } live.set(id, e); layer.insertBefore(el, id === 'sound' ? null : live.get('sound')?.el ?? null); }
+  if (!e) { const el = document.createElement(tag); e = { el, hover: false }; el.addEventListener('pointerenter', () => { e.hover = true; }); el.addEventListener('pointerleave', () => { e.hover = false; }); if (tag === 'button') { el.type = 'button'; el.addEventListener('click', () => e.act?.()); } else { el.target = '_blank'; el.rel = 'noopener'; } live.set(id, e); layer.insertBefore(el, id === 'sound' ? null : (id !== 'home-menu' && live.get('home-menu') || live.get('sound'))?.el ?? null); }   // home and sound always come last, so Enter never lands on them by accident
   const pos = `${x},${y},${w},${h}`; if (e.pos !== pos) { e.pos = pos; Object.assign(e.el.style, { left: `${(100 * x) / W}%`, top: `${(100 * y) / HT}%`, width: `${(100 * w) / W}%`, height: `${(100 * h) / HT}%` }); }
   if (e.label !== label) { e.label = label; e.el.setAttribute('aria-label', label); }
   if (tag === 'button' && e.el.disabled !== !!disabled) e.el.disabled = !!disabled;
@@ -18,7 +18,7 @@ function node(id, x, y, w, h, label, tag, disabled) {
 }
 /** Remove the buttons that were not drawn this frame. */
 export function end() {
-  let lost = false; for (const [id, e] of live) if (e.frame !== frame) { lost ||= e.focus; e.el.remove(); live.delete(id); }
+  let lost = false; for (const [id, e] of live) if (e.frame !== frame) { lost ||= document.activeElement === e.el && e.el.matches(':focus-visible'); e.el.remove(); live.delete(id); }
   if (lost) [...layer.children].find((c) => !c.disabled)?.focus({ focusVisible: true });   // keyboard players keep their place
 }
 const ring = (g, x, y, w, h) => { g.strokeStyle = P.cream; g.lineWidth = 1; g.strokeRect(x - 1.5, y - 1.5, w + 3, h + 3); };
