@@ -140,7 +140,7 @@ const screens = {
     else if (S.phase === 'act') {
       mood = last.said ? 'mimic' : 'friend'; const k = Math.min(1, S.pt / 0.95); if (last.said) x = 118 - k * 135; else { x = 118 + k * 126; inside = k > 0.72; S.open = Math.min(1, S.open + S.dt * 5); }
       bubble = last.asked ? (last.said ? 'You said no' : 'You said yes') : `${last.said ? 'Worry' : 'Friend'}. ${Math.round(100 * sureness(last.p))}% sure`;
-      if (S.pt > 1.25) { S.i++; S.pt = 0; S.phase = 'walk'; if (S.i >= N.length) return finishNight(); }
+      if (S.pt > 1.25) { S.i++; S.pt = 0; S.phase = 'walk'; if (S.i >= N.length) { finishNight(); return screens[S.scene](g); } }
     }
     last = S.log.at(-1);
     if (S.phase !== 'act' || last.said) S.open = Math.max(0, S.open - S.dt * 5);
