@@ -6,6 +6,8 @@
 
 **A pixel-art game where you teach a real neural network who gets into my head,<br>then find out what it *actually* learned.**
 
+## [▶ Play it in your browser](https://luckyansari22.github.io/the-bouncer-in-my-head/)
+
 [![tests](https://github.com/LuckyAnsari22/the-bouncer-in-my-head/actions/workflows/test.yml/badge.svg)](https://github.com/LuckyAnsari22/the-bouncer-in-my-head/actions/workflows/test.yml)
 ![dependencies: 0](https://img.shields.io/badge/dependencies-0-1fc77c)
 ![live weights: 11](https://img.shields.io/badge/weights_you_train-11-ffd23f)
@@ -35,7 +37,7 @@ Moss learned the job from a bad rule book, so he keeps locking out the wrong peo
 </div>
 
 > [!TIP]
-> **Judge in a hurry?** Press **2-minute version** on the title screen. It plays the best night: the one where Moss gets every page right and still learns the wrong thing.
+> **Judge in a hurry?** [Open the game](https://luckyansari22.github.io/the-bouncer-in-my-head/) and press **2-minute version**. It plays the best night: the one where Moss gets every page right and still learns the wrong thing.
 
 ## 🪨 Meet the staff
 
@@ -120,6 +122,8 @@ The cause was my own training data. Every blue visitor the eyes had ever seen wa
 **More data doesn't fix him. The *right* data does.**
 
 ## 🚪 Open the doors
+
+The quickest way in is [the live game](https://luckyansari22.github.io/the-bouncer-in-my-head/). To run it yourself:
 
 ```bash
 npm start          # http://localhost:8080
